@@ -30,7 +30,7 @@ git config --global pull.rebase false                 # `git pull` merges; simpl
 
 git clone https://github.com/<your-username>/menuflix.git
 cd menuflix
-git remote add upstream <the original repository's URL>
+git remote add upstream https://github.com/ateshakan/menuflix.git
 ```
 
 A **remote** is a repository git knows by a short name. `origin` is your fork, where you push.
@@ -43,8 +43,8 @@ git remote -v
 ```text
 origin	https://github.com/<your-username>/menuflix.git (fetch)
 origin	https://github.com/<your-username>/menuflix.git (push)
-upstream	<the original repository's URL> (fetch)
-upstream	<the original repository's URL> (push)
+upstream	https://github.com/ateshakan/menuflix.git (fetch)
+upstream	https://github.com/ateshakan/menuflix.git (push)
 ```
 
 Then follow "2. Clone your fork and set it up" in `README.md` from `uv sync` on: you have cloned

@@ -49,15 +49,16 @@ uv --version
 
 ### 1. Fork
 
-On this repository's GitHub page, press **Fork** (top right), keep your account as the owner,
-and press **Create fork**. GitHub opens your copy: `https://github.com/<your-username>/menuflix`.
+Open this repository's GitHub page, <https://github.com/ateshakan/menuflix>, press **Fork**
+(top right), keep your account as the owner, and press **Create fork**. GitHub opens your copy:
+`https://github.com/<your-username>/menuflix`.
 
 ### 2. Clone your fork and set it up
 
 ```sh
 git clone https://github.com/<your-username>/menuflix.git
 cd menuflix
-git remote add upstream https://github.com/<ORIGINAL-OWNER>/menuflix.git   # this repository
+git remote add upstream https://github.com/ateshakan/menuflix.git   # this repository
 uv sync                                  # Python 3.14 + Django + the dev tools, into .venv/
 git config core.hooksPath .githooks      # run scripts/check.sh before each commit
 cp .env.example .env                     # your local settings (DJANGO_DEBUG=true)
