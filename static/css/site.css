@@ -1,0 +1,93 @@
+/*
+  Menuflix stylesheet. Plain CSS, no framework and no build step: edit this file and
+  reload the page.
+
+  Mobile first: the rules at the top are for phones (guests read the menu on their
+  phone). Wider screens get extra rules inside `@media (min-width: ...)` at the bottom.
+*/
+
+/* Colours and sizes in one place. Change them here, and every rule that uses
+   var(--name) follows. */
+:root {
+  --ink: #1f1b16;
+  --muted: #6b6259;
+  --paper: #fbf8f3;
+  --card: #ffffff;
+  --line: #e7e0d6;
+  --accent: #b4441b;
+  --radius: 0.75rem;
+  --space: 1rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+/* The page */
+
+.container {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--space);
+}
+
+.site-header {
+  padding: var(--space);
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+
+.site-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* Hidden until a keyboard user presses Tab: then it jumps straight to the content. */
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+
+.skip-link:focus {
+  left: var(--space);
+  top: var(--space);
+  padding: 0.5rem;
+  background: var(--card);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Wider screens: a little more room. */
+@media (min-width: 48rem) {
+  .container {
+    padding: calc(var(--space) * 2);
+  }
+}

@@ -1,0 +1,21 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+*.egg-info
+
+# macOS Finder metadata
+.DS_Store
+
+# Virtual environment (uv sync creates it)
+.venv
+
+# Local database, uploaded photos and environment: they belong to this laptop only
+var/
+.env
+*.sqlite3*
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/

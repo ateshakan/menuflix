@@ -1,0 +1,21 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  {# Without this line phones show the page zoomed out, as if on a desktop screen. #}
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Menuflix{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% block header %}
+  <header class="site-header">
+    <a class="site-name" href="{% url 'home' %}">Menuflix</a>
+  </header>
+  {% endblock %}
+  <main id="main" class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

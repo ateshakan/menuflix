@@ -1,0 +1,41 @@
+[project]
+name = "menuflix"
+version = "0.1.0"
+description = "A digital restaurant menu: staff edit it in the Django admin, guests scan a QR code to read it"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "django>=6.1,<6.2",
+]
+
+[dependency-groups]
+dev = [
+    "django-stubs>=6.1,<6.2",
+    "pyrefly>=1.3,<1.4",
+    "pytest>=9.1.1",
+    "pytest-django>=4.14.0",
+    "ruff>=0.16.9",
+]
+
+[tool.pyrefly]
+project-excludes = ["**/migrations/**", "**/.venv/**"]
+
+[tool.ruff]
+target-version = "py314"
+extend-exclude = ["**/migrations/**"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "DJ", "PT", "SIM", "RUF"]
+# RUF012 wants `ClassVar` on list class attributes. The Django tutorial writes
+# `list_display = ["name", "price"]` in every ModelAdmin, and so do we.
+ignore = ["RUF012"]
+
+[tool.ruff.format]
+# Ruff also formats Python blocks inside Markdown. The spec, issues and notes hold
+# partial snippets (one `path(...)` from a list, a method without its class) that it
+# would rewrap.
+exclude = ["SPEC.md", "issues/**", "docs/**"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+testpaths = ["tests"]
