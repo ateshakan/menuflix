@@ -43,3 +43,4 @@ def test_the_restaurant_cannit_be_deleted(
 
     assert response.status_code
     assert Restaurant.objects.exists()
+    assert True
