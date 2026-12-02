@@ -2,6 +2,7 @@ from decimal import Decimal
 
 from django.core.validators import MinValueValidator
 from django.db import models
+from django.urls import reverse
 
 
 class Category(models.Model):
@@ -41,6 +42,9 @@ class Dish(models.Model):
 
     def __str__(self) -> str:
         return self.name
+
+    def get_absolute_url(self) -> str:
+        return reverse("dish_detail", args=[self.pk])
 
 
 class Restaurant(models.Model):
