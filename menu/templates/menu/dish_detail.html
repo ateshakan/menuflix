@@ -1,21 +1,24 @@
 {% extends "base.html" %}
 
-{% block title %}{{ dish.name }}{% endblock  %}
+{% block title %}{{ dish.name }}{% endblock %}
 
-{% block header%}
+{% block header %}
 <header class="site-header">
-    <a href="{% url 'home' %}#category-{{ dish.category.pk }}"> Back to the menu</a>
+  <a href="{% url 'home' %}#category-{{ dish.category.pk }}">&larr; Back to the menu</a>
 </header>
-{% endblock  %}
+{% endblock %}
 
 {% block content %}
 <article class="dish-detail">
-    {% if dish.photo %}
+  {% if dish.photo %}
     <img class="dish-detail-photo" src="{{ dish.photo.url }}" alt="{{ dish.name }}">
-    {% endif %}
-    <p class="muted">{{ dish.category.name }}</p>
-    <h1>{{ dish.name }}</h1>
-    <p class="price">€{{ dish.price }}</p>
-    {% if dish.description %}<p>{{ dish.description|linebreaksbr }}</p>{% endif %}
+  {% endif %}
+  <p class="muted">{{ dish.category.name }}</p>
+  <h1>{{ dish.name }}</h1>
+  <p class="price">€{{ dish.price }}</p>
+  {% if not dish.is_available %}
+    <p class="sold-out-label">Sold out today</p>
+  {% endif %}
+  {% if dish.description %}<p>{{ dish.description|linebreaksbr }}</p>{% endif %}
 </article>
-{% endblock  %}
+{% endblock %}

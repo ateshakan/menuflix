@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.db.models import QuerySet
 from django.http import HttpRequest
 from django.utils.html import format_html
 
@@ -7,7 +8,7 @@ from menu.models import Category, Dish, Restaurant
 
 class DishInline(admin.TabularInline):
     model = Dish
-    fields = ["name", "price", "position"]
+    fields = ["name", "price", "position", "is_available"]
     extra = 0
 
 
@@ -20,19 +21,37 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Dish)
 class DishAdmin(admin.ModelAdmin):
-    list_display = ["thumbnail", "name", "category", "price", "position"]
+    list_display = [
+        "thumbnail",
+        "name",
+        "category",
+        "price",
+        "position",
+        "is_available",
+    ]
     list_display_links = ["thumbnail", "name"]
-    list_editable = ["price", "position"]
-    list_filter = ["category"]
+    list_editable = ["price", "position", "is_available"]
+    list_filter = ["is_available", "category"]
     search_fields = ["name", "description"]
     list_select_related = ["category"]
     readonly_fields = ["thumbnail"]
+    actions = ["mark_sold_out", "mark_available"]
 
     @admin.display(description="Preview")
     def thumbnail(self, dish: Dish) -> str:
         if not dish.photo:
             return "-"
         return format_html('<img src="{}" alt="" width="80">', dish.photo.url)
+
+    @admin.action(description="Mark the selected dishes as sold out")
+    def mark_sold_out(self, request: HttpRequest, queryset: QuerySet[Dish]) -> None:
+        count = queryset.update(is_available=False)
+        self.message_user(request, f"{count} dish(es) marked as sold out.")
+
+    @admin.action(description="Mark the selected dishes as available")
+    def mark_available(self, request: HttpRequest, queryset: QuerySet[Dish]) -> None:
+        count = queryset.update(is_available=True)
+        self.message_user(request, f"{count} dish(es) marked as available.")
 
 
 @admin.register(Restaurant)

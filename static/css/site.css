@@ -150,7 +150,20 @@ h3 {
   text-decoration: underline;
 }
 
-/* The dish page (issue 007) */
+/* Sold out (issue 008): the dish stays on the menu, faded. The price and the
+   "Sold out" label stay sharp, so everyone can still read them. */
+.sold-out .dish-photo,
+.sold-out .dish-text {
+  opacity: 0.55;
+}
+
+.sold-out-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+}
 
 .dish-detail-photo {
   width: 100%;

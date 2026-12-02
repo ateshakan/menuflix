@@ -35,6 +35,9 @@ class Dish(models.Model):
         default=0, help_text="Smaller numbers come first in the category."
     )
     photo = models.ImageField(upload_to="dishes/", blank=True)
+    is_available = models.BooleanField(
+        "available", default=True, help_text="Untick it when the kitchen runs out."
+    )
 
     class Meta:
         ordering = ["position", "name"]
