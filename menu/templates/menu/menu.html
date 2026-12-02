@@ -1,0 +1,51 @@
+{% extends "base.html" %}   
+
+{% block title %}{{ restaurant.name|default:"Our menu" }}{% endblock %}
+{%block header %}
+<header class ="site-header">
+    <h1 class ="site-name">{{ restaurant.name|default:"Our menu" }}</h1>
+    {% if restaurant.tagline %}<p class="muted"> {{ restaurant.tagline }}</p>{% endif %}
+</header>
+{% endblock %}
+
+{% block content %}
+{% regroup dishes by category as sections %}
+{% for section in sections  %}
+<section class="category" aria-labelledby="category-{{ section.grouper.pk}}">
+    <h2 id="category-{{ section.grouper.pk }}">{{ section.grouper.name }}</h2>
+    <ul class="dishes">
+        {% for dish in section.list %}
+        <li class="dish">
+            {% if dish.photo %}
+                <img class="dish-photo" src="{{ dish.photo.url }}" alt="" height="80" loading="lazy">
+            {% endif %}
+            <div class="dish-text">
+                <h3 class="dish-name">{{ dish.name }}</h3>
+                {% if dish.description %}<p class="muted">{{ dish.description }}</p>{% endif %}
+            </div>
+            <p class="price">€{{ dish.price }}</p>
+         </li>
+        {% endfor %}
+    </ul>
+</section>
+{% empty %}
+  <p>No dishes yet.</p>
+{% endfor %}
+
+{% if restaurant %}
+  <footer class="restaurant-info muted">
+    {% if restaurant.address %}<p>{{ restaurant.address }}</p>{% endif %}
+    {% if restaurant.phone %}<p><a href="tel:{{ restaurant.phone }}">{{ restaurant.phone }}</a></p>{% endif %}
+    {% if restaurant.opening_hours %}<p>{{ restaurant.opening_hours|linebreaksbr }}</p>{% endif %}
+  </footer>
+{% endif %}
+{% endblock %}
+
+
+
+
+
+
+
+
+
