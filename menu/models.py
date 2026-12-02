@@ -50,7 +50,7 @@ class Restaurant(models.Model):
     )
     address = models.CharField(max_length=200, blank=True)
     phone = models.CharField(max_length=30, blank=True)
-    opening_hours = models.CharField(blank=True, help_text="As guests should read it,")
+    opening_hours = models.TextField(blank=True, help_text="As guests should read it,")
 
     def __str__(self) -> str:
         return self.name
