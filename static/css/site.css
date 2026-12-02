@@ -141,6 +141,34 @@ h3 {
   white-space: nowrap;
 }
 
+.dish-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dish-name a:hover {
+  text-decoration: underline;
+}
+
+/* The dish page (issue 007) */
+
+.dish-detail-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.dish-detail h1 {
+  margin: 0.25rem 0;
+}
+
+
+.dish-detail .price {
+  font-size: 1.25rem;
+}
+
+
 .restaurant-info {
   margin-top: calc(var(--space) * 3);
   text-align: center;
