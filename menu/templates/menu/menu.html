@@ -16,7 +16,7 @@
     <h2 id="category-{{ section.grouper.pk }}">{{ section.grouper.name }}</h2>
     <ul class="dishes">
       {% for dish in section.list %}
-        <li class="dish">
+        <li class="dish{% if not dish.is_available %} sold-out{% endif %}">
           {% if dish.photo %}
             <img class="dish-photo" src="{{ dish.photo.url }}" alt="" width="80" height="80" loading="lazy">
           {% endif %}
@@ -24,7 +24,10 @@
             <h3 class="dish-name"><a href="{{ dish.get_absolute_url }}">{{ dish.name }}</a></h3>
             {% if dish.description %}<p class="muted">{{ dish.description }}</p>{% endif %}
           </div>
-          <p class="price">€{{ dish.price }}</p>
+          <p class="price">
+            €{{ dish.price }}
+            {% if not dish.is_available %}<span class="sold-out-label">Sold out</span>{% endif %}
+          </p>
         </li>
       {% endfor %}
     </ul>
