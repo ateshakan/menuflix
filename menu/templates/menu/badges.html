@@ -1,0 +1,9 @@
+
+{% if dish.is_vegan %}
+  <span class="badge">Vegan</span>
+{% elif dish.is_vegetarian %}
+  <span class="badge">Vegetarian</span>
+{% endif %}
+{% if dish.is_gluten_free %}
+  <span class="badge">Gluten-free</span>
+{% endif %}
