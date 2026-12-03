@@ -21,5 +21,15 @@
     <p class="sold-out-label">Sold out today</p>
   {% endif %}
   {% if dish.description %}<p>{{ dish.description|linebreaksbr }}</p>{% endif %}
+
+  <h2>Allergens</h2>
+  <ul class="allergen-list">
+    {% for allergen in dish.allergens.all %}
+      <li>{{ allergen.name }}</li>
+    {% empty %}
+      <li>None of the 14 EU allergens.</li>
+    {% endfor %}
+  </ul>
+  <p class="muted">Allergies or intolerances? Please ask our staff.</p>
 </article>
 {% endblock %}

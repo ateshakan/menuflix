@@ -100,7 +100,7 @@ def test_html_in_a_dish_name_is_shown_as_text(
     assert b"<b>Pizza</b>" not in response.content
 
 
-def test_the_menu_runs_two_queries_however_many_dishes(
+def test_the_menu_runs_three_queries_however_many_dishes(
     client: Client,
     make_restaurant: Callable[..., Restaurant],
     make_dish: Callable[..., Dish],
@@ -110,8 +110,9 @@ def test_the_menu_runs_two_queries_however_many_dishes(
     for _ in range(5):
         make_dish()
 
-    # One query for the restaurant, one for the dishes with their categories.
-    with django_assert_num_queries(2):
+    # The restaurant; the dishes with their categories; the allergens of all the
+    # dishes at once (issue 010).
+    with django_assert_num_queries(3):
         response = client.get("/")
 
     assert response.content.count(b'class="dish"') == 5

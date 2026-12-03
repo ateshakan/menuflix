@@ -20,6 +20,16 @@ class Category(models.Model):
         return self.name
 
 
+class Allergen(models.Model):
+    name = models.CharField(max_length=50, unique=True)
+
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self) -> str:
+        return self.name
+
+
 class Dish(models.Model):
     category = models.ForeignKey(
         Category, on_delete=models.PROTECT, related_name="dishes"
@@ -39,10 +49,10 @@ class Dish(models.Model):
     is_available = models.BooleanField(
         "available", default=True, help_text="Untick it when the kitchen runs out."
     )
-
     is_vegetarian = models.BooleanField("vegetarian", default=False)
     is_vegan = models.BooleanField("vegan", default=False)
     is_gluten_free = models.BooleanField("gluten-free", default=False)
+    allergens = models.ManyToManyField(Allergen, blank=True, related_name="dishes")
 
     class Meta:
         ordering = ["position", "name"]
@@ -54,11 +64,11 @@ class Dish(models.Model):
     def get_absolute_url(self) -> str:
         return reverse("dish_detail", args=[self.pk])
 
-    def clean(self):
-        super().clean()
-
+    def clean(self) -> None:
         if self.is_vegan and not self.is_vegetarian:
-            raise ValidationError({"is_vegetarian": "A vegan dish is vegetarian too"})
+            raise ValidationError(
+                {"is_vegetarian": "A vegan dish is vegetarian too: tick both."}
+            )
 
 
 class Restaurant(models.Model):
