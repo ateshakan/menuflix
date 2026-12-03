@@ -1,5 +1,6 @@
 from decimal import Decimal
 
+from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
 from django.db import models
 from django.urls import reverse
@@ -39,6 +40,10 @@ class Dish(models.Model):
         "available", default=True, help_text="Untick it when the kitchen runs out."
     )
 
+    is_vegetarian = models.BooleanField("vegetarian", default=False)
+    is_vegan = models.BooleanField("vegan", default=False)
+    is_gluten_free = models.BooleanField("gluten-free", default=False)
+
     class Meta:
         ordering = ["position", "name"]
         verbose_name_plural = "dishes"
@@ -48,6 +53,12 @@ class Dish(models.Model):
 
     def get_absolute_url(self) -> str:
         return reverse("dish_detail", args=[self.pk])
+
+    def clean(self):
+        super().clean()
+
+        if self.is_vegan and not self.is_vegetarian:
+            raise ValidationError({"is_vegetarian": "A vegan dish is vegetarian too"})
 
 
 class Restaurant(models.Model):

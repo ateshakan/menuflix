@@ -10,6 +10,13 @@
 {% endblock %}
 
 {% block content %}
+<nav class="diet-filter" aria-label="Filter by diet">
+  <a href="{% url 'home' %}"{% if not diet %} aria-current="page"{% endif %}>All</a>
+  <a href="{% url 'home' %}?diet=vegetarian"{% if diet == "vegetarian" %} aria-current="page"{% endif %}>Vegetarian</a>
+  <a href="{% url 'home' %}?diet=vegan"{% if diet == "vegan" %} aria-current="page"{% endif %}>Vegan</a>
+  <a href="{% url 'home' %}?diet=gluten-free"{% if diet == "gluten-free" %} aria-current="page"{% endif %}>Gluten-free</a>
+</nav>
+
 {% regroup dishes by category as sections %}
 {% for section in sections %}
   <section class="category" aria-labelledby="category-{{ section.grouper.pk }}">
@@ -23,6 +30,7 @@
           <div class="dish-text">
             <h3 class="dish-name"><a href="{{ dish.get_absolute_url }}">{{ dish.name }}</a></h3>
             {% if dish.description %}<p class="muted">{{ dish.description }}</p>{% endif %}
+            {% include "menu/badges.html" %}
           </div>
           <p class="price">
             €{{ dish.price }}
@@ -33,7 +41,7 @@
     </ul>
   </section>
 {% empty %}
-  <p>No dishes yet.</p>
+  {% if diet %}<p>No {{ diet }} dishes yet.</p>{% else %}<p>No dishes yet.</p>{% endif %}
 {% endfor %}
 
 {% if restaurant %}
@@ -44,11 +52,5 @@
   </footer>
 {% endif %}
 {% endblock %}
-
-
-
-
-
-
 
 

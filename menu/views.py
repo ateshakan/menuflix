@@ -8,13 +8,20 @@ def menu(request: HttpRequest) -> HttpResponse:
     dishes = Dish.objects.select_related("category").order_by(
         "category__position", "category__name", "position", "name"
     )
+    diet = request.GET.get("diet", "")
+    if diet == "vegetarian":
+        dishes = dishes.filter(is_vegetarian=True)
+    elif diet == "vegan":
+        dishes = dishes.filter(is_vegan=True)
+    elif diet == "gluten-free":
+        dishes = dishes.filter(is_gluten_free=True)
+    else:
+        diet = ""
+
     return render(
         request,
         "menu/menu.html",
-        {
-            "restaurant": Restaurant.objects.first(),
-            "dishes": dishes,
-        },
+        {"restaurant": Restaurant.objects.first(), "dishes": dishes, "diet": diet},
     )
 
 

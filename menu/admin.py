@@ -31,7 +31,13 @@ class DishAdmin(admin.ModelAdmin):
     ]
     list_display_links = ["thumbnail", "name"]
     list_editable = ["price", "position", "is_available"]
-    list_filter = ["is_available", "category"]
+    list_filter = [
+        "is_available",
+        "category",
+        "is_vegetarian",
+        "is_vegan",
+        "is_gluten_free",
+    ]
     search_fields = ["name", "description"]
     list_select_related = ["category"]
     readonly_fields = ["thumbnail"]

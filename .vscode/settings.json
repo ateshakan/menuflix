@@ -7,8 +7,8 @@
     "python.testing.unittestArgs": [
         "-v",
         "-s",
-        "./menu",
+        "./tests",
         "-p",
-        "*_test.py"
+        "*test.py"
     ]
 }

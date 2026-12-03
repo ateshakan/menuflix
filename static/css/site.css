@@ -15,6 +15,8 @@
   --card: #ffffff;
   --line: #e7e0d6;
   --accent: #b4441b;
+  --diet: #2f5d1e;
+  --diet-soft: #e6f2dc;
   --radius: 0.75rem;
   --space: 1rem;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -163,6 +165,39 @@ h3 {
   font-weight: 700;
   color: var(--accent);
   text-transform: uppercase;
+}
+
+/* Diet badges and the filter (issue 009) */
+
+.badge {
+  display: inline-block;
+  margin: 0.25rem 0.25rem 0 0;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.75rem;
+  color: var(--diet);
+  background: var(--diet-soft);
+  border-radius: 999px;
+}
+
+.diet-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.diet-filter a {
+  padding: 0.25rem 0.75rem;
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+/* The filter that is on now. aria-current tells screen readers too. */
+.diet-filter a[aria-current="page"] {
+  color: var(--card);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .dish-detail-photo {
