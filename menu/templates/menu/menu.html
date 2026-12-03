@@ -31,6 +31,9 @@
             <h3 class="dish-name"><a href="{{ dish.get_absolute_url }}">{{ dish.name }}</a></h3>
             {% if dish.description %}<p class="muted">{{ dish.description }}</p>{% endif %}
             {% include "menu/badges.html" %}
+            {% if dish.allergens.all %}
+              <p class="allergens">Contains: {{ dish.allergens.all|join:", "|lower }}</p>
+            {% endif %}
           </div>
           <p class="price">
             €{{ dish.price }}
@@ -44,13 +47,10 @@
   {% if diet %}<p>No {{ diet }} dishes yet.</p>{% else %}<p>No dishes yet.</p>{% endif %}
 {% endfor %}
 
-{% if restaurant %}
-  <footer class="restaurant-info muted">
-    {% if restaurant.address %}<p>{{ restaurant.address }}</p>{% endif %}
-    {% if restaurant.phone %}<p><a href="tel:{{ restaurant.phone }}">{{ restaurant.phone }}</a></p>{% endif %}
-    {% if restaurant.opening_hours %}<p>{{ restaurant.opening_hours|linebreaksbr }}</p>{% endif %}
-  </footer>
-{% endif %}
+<footer class="restaurant-info muted">
+  <p>Allergies or intolerances? Please ask our staff.</p>
+  {% if restaurant.address %}<p>{{ restaurant.address }}</p>{% endif %}
+  {% if restaurant.phone %}<p><a href="tel:{{ restaurant.phone }}">{{ restaurant.phone }}</a></p>{% endif %}
+  {% if restaurant.opening_hours %}<p>{{ restaurant.opening_hours|linebreaksbr }}</p>{% endif %}
+</footer>
 {% endblock %}
-
-

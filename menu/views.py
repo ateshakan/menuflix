@@ -5,9 +5,12 @@ from menu.models import Dish, Restaurant
 
 
 def menu(request: HttpRequest) -> HttpResponse:
-    dishes = Dish.objects.select_related("category").order_by(
-        "category__position", "category__name", "position", "name"
+    dishes = (
+        Dish.objects.select_related("category")
+        .prefetch_related("allergens")
+        .order_by("category__position", "category__name", "position", "name")
     )
+    # ?diet=vegan in the URL shows only the vegan dishes. Anything else shows all.
     diet = request.GET.get("diet", "")
     if diet == "vegetarian":
         dishes = dishes.filter(is_vegetarian=True)
@@ -17,7 +20,6 @@ def menu(request: HttpRequest) -> HttpResponse:
         dishes = dishes.filter(is_gluten_free=True)
     else:
         diet = ""
-
     return render(
         request,
         "menu/menu.html",
@@ -26,5 +28,6 @@ def menu(request: HttpRequest) -> HttpResponse:
 
 
 def dish_detail(request: HttpRequest, pk: int) -> HttpResponse:
-    dish = get_object_or_404(Dish.objects.select_related("category"), pk=pk)
+    dishes = Dish.objects.select_related("category").prefetch_related("allergens")
+    dish = get_object_or_404(dishes, pk=pk)
     return render(request, "menu/dish_detail.html", {"dish": dish})

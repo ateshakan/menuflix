@@ -69,13 +69,13 @@ def test_the_admin_has_a_view_on_site_link(
     assert b"View on site" in response.content
 
 
-def test_the_dish_page_runs_one_query(
+def test_the_dish_page_runs_two_queries(
     client: Client,
     make_dish: Callable[..., Dish],
     django_assert_num_queries: DjangoAssertNumQueries,
 ) -> None:
     dish = make_dish()
 
-    # The dish and its category, together.
-    with django_assert_num_queries(1):
+    # The dish and its category, together; then its allergens (issue 010).
+    with django_assert_num_queries(2):
         client.get(dish.get_absolute_url())

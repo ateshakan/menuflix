@@ -199,6 +199,11 @@ h3 {
   background: var(--accent);
   border-color: var(--accent);
 }
+/* Allergens (issue 010) */
+
+.allergens {
+  font-size: 0.85rem;
+}
 
 .dish-detail-photo {
   width: 100%;

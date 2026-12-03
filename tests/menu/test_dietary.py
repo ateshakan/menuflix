@@ -106,5 +106,5 @@ def test_the_filter_runs_no_extra_query(
     for _ in range(3):
         make_dish(is_vegetarian=True)
 
-    with django_assert_num_queries(2):
+    with django_assert_num_queries(3):
         client.get("/", {"diet": "vegetarian"})

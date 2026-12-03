@@ -41,6 +41,7 @@ class DishAdmin(admin.ModelAdmin):
     search_fields = ["name", "description"]
     list_select_related = ["category"]
     readonly_fields = ["thumbnail"]
+    filter_horizontal = ["allergens"]
     actions = ["mark_sold_out", "mark_available"]
 
     @admin.display(description="Preview")
