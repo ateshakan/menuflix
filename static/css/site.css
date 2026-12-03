@@ -226,6 +226,45 @@ h3 {
   margin-top: calc(var(--space) * 3);
   text-align: center;
 }
+/* The table card (issue 011): printed and put on every table. */
+
+.table-card {
+  max-width: 20rem;
+  margin: 0 auto;
+  padding: calc(var(--space) * 2);
+  text-align: center;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.table-card-name {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.table-card-call {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.no-print {
+  text-align: center;
+}
+
+/* On paper: no button, no background colour. */
+@media print {
+  .no-print,
+  .skip-link {
+    display: none;
+  }
+
+  :root {
+    background: white;
+  }
+}
+
 /* Wider screens: a little more room. */
 @media (min-width: 48rem) {
   .container {

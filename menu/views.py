@@ -1,7 +1,9 @@
+from django.contrib.admin.views.decorators import staff_member_required
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, render
 
 from menu.models import Dish, Restaurant
+from menu.qr import menu_qr_svg, menu_url
 
 
 def menu(request: HttpRequest) -> HttpResponse:
@@ -31,3 +33,16 @@ def dish_detail(request: HttpRequest, pk: int) -> HttpResponse:
     dishes = Dish.objects.select_related("category").prefetch_related("allergens")
     dish = get_object_or_404(dishes, pk=pk)
     return render(request, "menu/dish_detail.html", {"dish": dish})
+
+
+@staff_member_required
+def table_card(request: HttpRequest) -> HttpResponse:
+    return render(
+        request,
+        "menu/table_card.html",
+        {
+            "restaurant": Restaurant.objects.first(),
+            "qr_svg": menu_qr_svg(),
+            "menu_url": menu_url(),
+        },
+    )

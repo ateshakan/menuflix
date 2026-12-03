@@ -1,9 +1,11 @@
 from django.contrib import admin
 from django.db.models import QuerySet
 from django.http import HttpRequest
+from django.urls import reverse
 from django.utils.html import format_html
 
 from menu.models import Category, Dish, Restaurant
+from menu.qr import menu_qr_svg, menu_url
 
 
 class DishInline(admin.TabularInline):
@@ -64,6 +66,17 @@ class DishAdmin(admin.ModelAdmin):
 @admin.register(Restaurant)
 class RestaurantAdmin(admin.ModelAdmin):
     list_display = ["name", "address", "phone"]
+    readonly_fields = ["qr_code"]
+
+    @admin.display(description="QR code")
+    def qr_code(self, restaurant: Restaurant) -> str:
+        return format_html(
+            '{}<p><a href="{}">{}</a></p><p><a href="{}">Print a table card</a></p>',
+            menu_qr_svg(),
+            menu_url(),
+            menu_url(),
+            reverse("table_card"),
+        )
 
     def has_add_permission(self, request: HttpRequest) -> bool:
         # One restaurant only: the "Add" button disappears once it exists.
