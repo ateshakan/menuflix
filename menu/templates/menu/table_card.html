@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Table card · {{ restaurant.name|default:"Menu" }}{% endblock  %}
+
+{% block header %}{% endblock  %}
+
+{% block content %}
+<div class="table-card">
+    <p class="table-card-name">{{ restaurant.name|default:"Our menu" }}</p>
+    {{ qr_svg }}
+    <p class="table-card-call">Scan for the menu</p>
+    <p class="muted">{{menu_url}}</p>
+</div>
+<p class="no-print"><button type="button" onclick="window.print()">Print</button></p>
+
+
+
+{% endblock  %}

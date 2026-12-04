@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}{{ restaurant.name|default:"Our menu" }}{% endblock %}
+
+{% block header %}
+<header class="site-header">
+  <h1 class="site-name">{{ restaurant.name|default:"Our menu" }}</h1>
+  {% if restaurant.tagline %}<p class="muted">{{ restaurant.tagline }}</p>{% endif %}
+</header>
+{% endblock %}
+
+{% block content %}
+<nav class="diet-filter" aria-label="Filter by diet">
+  <a href="{% url 'home' %}"{% if not diet %} aria-current="page"{% endif %}>All</a>
+  <a href="{% url 'home' %}?diet=vegetarian"{% if diet == "vegetarian" %} aria-current="page"{% endif %}>Vegetarian</a>
+  <a href="{% url 'home' %}?diet=vegan"{% if diet == "vegan" %} aria-current="page"{% endif %}>Vegan</a>
+  <a href="{% url 'home' %}?diet=gluten-free"{% if diet == "gluten-free" %} aria-current="page"{% endif %}>Gluten-free</a>
+</nav>
+
+{% regroup dishes by category as sections %}
+{% for section in sections %}
+  <section class="category" aria-labelledby="category-{{ section.grouper.pk }}">
+    <h2 id="category-{{ section.grouper.pk }}">{{ section.grouper.name }}</h2>
+    <ul class="dishes">
+      {% for dish in section.list %}
+        <li class="dish{% if not dish.is_available %} sold-out{% endif %}">
+          {% if dish.photo %}
+            <img class="dish-photo" src="{{ dish.photo.url }}" alt="" width="80" height="80" loading="lazy">
+          {% endif %}
+          <div class="dish-text">
+            <h3 class="dish-name"><a href="{{ dish.get_absolute_url }}">{{ dish.name }}</a></h3>
+            {% if dish.description %}<p class="muted">{{ dish.description }}</p>{% endif %}
+            {% include "menu/badges.html" %}
+            {% if dish.allergens.all %}
+              <p class="allergens">Contains: {{ dish.allergens.all|join:", "|lower }}</p>
+            {% endif %}
+          </div>
+          <p class="price">
+            €{{ dish.price }}
+            {% if not dish.is_available %}<span class="sold-out-label">Sold out</span>{% endif %}
+          </p>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% empty %}
+  {% if diet %}<p>No {{ diet }} dishes yet.</p>{% else %}<p>No dishes yet.</p>{% endif %}
+{% endfor %}
+
+<footer class="restaurant-info muted">
+  <p>Allergies or intolerances? Please ask our staff.</p>
+  {% if restaurant.address %}<p>{{ restaurant.address }}</p>{% endif %}
+  {% if restaurant.phone %}<p><a href="tel:{{ restaurant.phone }}">{{ restaurant.phone }}</a></p>{% endif %}
+  {% if restaurant.opening_hours %}<p>{{ restaurant.opening_hours|linebreaksbr }}</p>{% endif %}
+</footer>
+{% endblock %}

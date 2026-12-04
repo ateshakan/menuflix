@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}{{ dish.name }}{% endblock %}
+
+{% block header %}
+<header class="site-header">
+  <a href="{% url 'home' %}#category-{{ dish.category.pk }}">&larr; Back to the menu</a>
+</header>
+{% endblock %}
+
+{% block content %}
+<article class="dish-detail">
+  {% if dish.photo %}
+    <img class="dish-detail-photo" src="{{ dish.photo.url }}" alt="{{ dish.name }}">
+  {% endif %}
+  <p class="muted">{{ dish.category.name }}</p>
+  <h1>{{ dish.name }}</h1>
+  <p class="price">€{{ dish.price }}</p>
+  {% include "menu/badges.html" %}
+  {% if not dish.is_available %}
+    <p class="sold-out-label">Sold out today</p>
+  {% endif %}
+  {% if dish.description %}<p>{{ dish.description|linebreaksbr }}</p>{% endif %}
+
+  <h2>Allergens</h2>
+  <ul class="allergen-list">
+    {% for allergen in dish.allergens.all %}
+      <li>{{ allergen.name }}</li>
+    {% empty %}
+      <li>None of the 14 EU allergens.</li>
+    {% endfor %}
+  </ul>
+  <p class="muted">Allergies or intolerances? Please ask our staff.</p>
+</article>
+{% endblock %}

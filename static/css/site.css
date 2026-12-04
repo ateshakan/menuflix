@@ -15,6 +15,8 @@
   --card: #ffffff;
   --line: #e7e0d6;
   --accent: #b4441b;
+  --diet: #2f5d1e;
+  --diet-soft: #e6f2dc;
   --radius: 0.75rem;
   --space: 1rem;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -83,6 +85,184 @@ h3 {
 
 .muted {
   color: var(--muted);
+}
+
+/* The menu (issue 006) */
+
+.category h2 {
+  margin-top: calc(var(--space) * 2);
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid var(--accent);
+}
+
+/* A list without bullets: each dish is a card. */
+.dishes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Photo on the left, name and description in the middle, price on the right.
+   A grid with three columns: "auto" fits its content, "1fr" takes the rest. */
+.dish {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space);
+  align-items: start;
+  margin-bottom: var(--space);
+  padding: var(--space);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* Without a photo, the text starts in the first column. */
+.dish-text:first-child {
+  grid-column: 1 / 3;
+}
+
+.dish-photo {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: calc(var(--radius) / 2);
+}
+
+.dish-name {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.dish-text p {
+  margin: 0.25rem 0 0;
+}
+
+.price {
+  margin: 0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dish-name a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.dish-name a:hover {
+  text-decoration: underline;
+}
+
+/* Sold out (issue 008): the dish stays on the menu, faded. The price and the
+   "Sold out" label stay sharp, so everyone can still read them. */
+.sold-out .dish-photo,
+.sold-out .dish-text {
+  opacity: 0.55;
+}
+
+.sold-out-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+/* Diet badges and the filter (issue 009) */
+
+.badge {
+  display: inline-block;
+  margin: 0.25rem 0.25rem 0 0;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.75rem;
+  color: var(--diet);
+  background: var(--diet-soft);
+  border-radius: 999px;
+}
+
+.diet-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.diet-filter a {
+  padding: 0.25rem 0.75rem;
+  color: var(--ink);
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+/* The filter that is on now. aria-current tells screen readers too. */
+.diet-filter a[aria-current="page"] {
+  color: var(--card);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+/* Allergens (issue 010) */
+
+.allergens {
+  font-size: 0.85rem;
+}
+
+.dish-detail-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.dish-detail h1 {
+  margin: 0.25rem 0;
+}
+
+
+.dish-detail .price {
+  font-size: 1.25rem;
+}
+
+
+.restaurant-info {
+  margin-top: calc(var(--space) * 3);
+  text-align: center;
+}
+/* The table card (issue 011): printed and put on every table. */
+
+.table-card {
+  max-width: 20rem;
+  margin: 0 auto;
+  padding: calc(var(--space) * 2);
+  text-align: center;
+  background: var(--card);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+}
+
+.table-card-name {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.table-card-call {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.no-print {
+  text-align: center;
+}
+
+/* On paper: no button, no background colour. */
+@media print {
+  .no-print,
+  .skip-link {
+    display: none;
+  }
+
+  :root {
+    background: white;
+  }
 }
 
 /* Wider screens: a little more room. */

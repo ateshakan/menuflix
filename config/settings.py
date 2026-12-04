@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     # Our apps go below this line (issue 002 adds the first one).
+    "menu",
 ]
 
 MIDDLEWARE = [
@@ -94,3 +95,6 @@ USE_TZ = True
 # Our own CSS lives in static/; templates link it with {% static 'css/site.css' %}.
 STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
+MEDIA_ROOT = BASE_DIR / "var" / "media"
+MEDIA_URL = "media/"
+SITE_URL = env_str("DJANGO_SITE_URL", "http://127.0.0.1:8000").rstrip("/")

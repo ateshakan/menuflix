@@ -52,3 +52,19 @@ def test_allowed_hosts_come_from_the_environment() -> None:
 
     assert result.returncode == 0, result.stderr
     assert result.stdout.strip() == "['127.0.0.1', 'localhost', '192.168.1.20']"
+
+
+def test_site_url_defaults_to_the_dev_server() -> None:
+    result = settings_value("s.SITE_URL", DJANGO_DEBUG="true", DJANGO_SITE_URL="")
+
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == "http://127.0.0.1:8000"
+
+
+def test_site_url_loses_its_trailing_slash() -> None:
+    result = settings_value(
+        "s.SITE_URL", DJANGO_DEBUG="true", DJANGO_SITE_URL="http://192.168.1.20:8000/"
+    )
+
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == "http://192.168.1.20:8000"
